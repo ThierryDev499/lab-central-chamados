@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Central de chamados | Fila de suporte</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><span class="symbol" aria-hidden="true"></span>Central de chamados</div>
+      <span id="mode">Carregando…</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Fila de suporte</h1>
+        <p id="summary">Organize os chamados por etapa.</p>
+      </div>
+      <button class="primary" type="button" id="new" disabled>+ Novo chamado</button>
+    </div>
+    <section class="filters" aria-label="Filtros">
+      <label class="search">Buscar<input id="search" type="search" placeholder="Número, assunto ou descrição"></label>
+      <label>Fila<select id="queue"></select></label>
+      <label>Prioridade<select id="priority"></select></label>
+      <label>Responsável<select id="agent"></select></label>
+      <button type="button" id="clear" class="quiet">Limpar filtros</button>
+    </section>
+    <p id="notice" role="status"></p>
+    <div id="board" aria-label="Quadro de chamados"></div>
+    <footer>Projeto de estudo com dados fictícios. Use apenas exemplos de demonstração.</footer>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="form">
+      <div class="bar">
+        <h2 id="editor-title">Novo chamado</h2>
+        <button type="button" id="close" aria-label="Fechar">×</button>
+      </div>
+      <label>Assunto<input id="title" name="title" maxlength="90" required></label>
+      <label>Descrição<textarea id="description" name="description" maxlength="600" required rows="3"></textarea></label>
+      <div class="fields">
+        <label>Fila<select name="queue" id="edit-queue"></select></label>
+        <label>Prioridade<select name="priority" id="edit-priority"></select></label>
+        <label>Responsável<select name="agent" id="edit-agent"></select></label>
+        <label id="stage-label">Etapa<select name="stage" id="stage"></select></label>
+      </div>
+      <details id="history">
+        <summary>Histórico do chamado</summary>
+        <ol id="events"></ol>
+      </details>
+      <p role="alert" id="error"></p>
+      <div class="actions">
+        <button class="quiet" type="button" id="cancel">Cancelar</button>
+        <button type="submit" class="primary" id="save">Criar chamado</button>
+      </div>
+    </form>
+  </dialog>
+  <template id="card">
+    <article class="ticket" draggable="true">
+      <div class="meta"><span class="number"></span><span class="priority"></span></div>
+      <button type="button" class="open"></button>
+      <span class="queue"></span>
+      <div class="bottom"><span class="agent"></span><button type="button" class="move"></button></div>
+    </article>
+  </template>
+</body>
+</html>
